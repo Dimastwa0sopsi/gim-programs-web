@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>АкваВенок — билеты в аквапарк</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: #075985;
+            line-height: 1.4;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* стеклянная навигация */
+        header {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #7dd3fc;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0284c7, #0ea5e9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #0284c7;
+            color: #0284c7;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-outline:hover {
+            background: #0284c7;
+            color: white;
+            box-shadow: 0 6px 14px rgba(2,132,199,0.3);
+        }
+        /* hero */
+        .hero {
+            text-align: center;
+            padding: 50px 0 40px;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            background: linear-gradient(to right, #0369a1, #0e7cbc, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-top: 16px;
+            color: #0284c7;
+        }
+        /* карточки билетов */
+        .tickets-section {
+            margin: 48px 0;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 32px;
+        }
+        .ticket-card {
+            background: white;
+            border-radius: 40px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 20px 30px -12px rgba(0, 100, 150, 0.2);
+            transition: all 0.25s ease;
+            border: 1px solid #bae6fd;
+        }
+        .ticket-card:hover {
+            transform: translateY(-8px);
+            border-color: #38bdf8;
+            box-shadow: 0 28px 30px -12px #0ea5e97f;
+        }
+        .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0369a1;
+            margin: 16px 0;
+        }
+        .btn-buy {
+            background: #0284c7;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-buy:hover {
+            background: #075985;
+            box-shadow: 0 8px 18px #0c4e6e;
+        }
+        /* доп. услуги */
+        .extras {
+            background: white;
+            border-radius: 48px;
+            padding: 32px;
+            margin: 50px 0;
+            border: 1px solid #bae6fd;
+        }
+        .extras h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+        .extra-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+        }
+        .extra {
+            background: #f0f9ff;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+        }
+        /* модалка */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-content {
+            background: white;
+            max-width: 420px;
+            width: 90%;
+            border-radius: 48px;
+            padding: 28px;
+            text-align: center;
+        }
+        .modal input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border-radius: 60px;
+            border: 1px solid #bae6fd;
+            font-size: 1rem;
+        }
+        .close-modal {
+            background: none;
+            border: 1px solid #0369a1;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+        .footer {
+            text-align: center;
+            padding: 32px 0;
+            border-top: 1px solid #bae6fd;
+            margin-top: 40px;
+            color: #0369a1;
+        }
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-flex">
+        <div class="logo">💧 АкваВенок</div>
+        <button class="btn-outline" id="contactsBtn">📞 Контакты</button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="hero">
+        <h1>🌊 волна эмоций 🌊</h1>
+        <p>Купайся, ныряй, отдыхай — мы ждём тебя в АкваВенок</p>
+    </div>
+
+    <div class="tickets-section">
+        <h2 style="font-size: 1.8rem;">🎟️ Выбери билет</h2>
+        <div class="cards" id="ticketsContainer"></div>
+    </div>
+
+    <div class="extras">
+        <h3>🏖️ Добавь к отдыху</h3>
+        <div class="extra-items">
+            <div class="extra">🥤 Шезлонг + коктейль 450₽</div>
+            <div class="extra">🎁 Фирменное полотенце 890₽</div>
+            <div class="extra">📸 Фотосессия у бассейна 1200₽</div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>© АкваВенок — работаем с 10:00 до 22:00 ежедневно.</p>
+        <p style="margin-top: 8px;">🌊 Адрес: набережная, 15 | Тел: +7 (960) 830-38-48</p>
+        <p style="margin-top: 8px; font-size:0.8rem;">Разработано GimStudios — под надзором Гоши и Сени 🐢</p>
+    </div>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <h3 style="color:#075985;">💳 Оформление билета</h3>
+        <input type="text" id="nameInput" placeholder="Ваше имя">
+        <input type="email" id="emailInput" placeholder="Email">
+        <p id="selectedTicketInfo" style="font-weight:500;">Билет: </p>
+        <button id="confirmBuyBtn" class="btn-buy" style="background:#0c4e6e;">Купить</button>
+        <button id="closeModalBtn" class="close-modal">Отмена</button>
+    </div>
+</div>
+
+<script>
+    const tickets = [
+        { id: 1, name: "Дневной (будни)", price: 1200, description: "10:00 – 17:00, взрослый" },
+        { id: 2, name: "Вечерний", price: 1500, description: "17:00 – 22:00 + фонарики" },
+        { id: 3, name: "Семейный (2взр+2реб)", price: 3900, description: "скидка 20% + бонусные пончики" },
+        { id: 4, name: "Детский", price: 800, description: "до 12 лет включительно" }
+    ];
+    
+    function renderTickets() {
+        const container = document.getElementById('ticketsContainer');
+        container.innerHTML = tickets.map(t => `
+            <div class="ticket-card">
+                <h3>🎟️ ${t.name}</h3>
+                <p style="margin: 8px 0;">${t.description}</p>
+                <div class="price">${t.price} ₽</div>
+                <button class="btn-buy" data-id="${t.id}">Выбрать билет</button>
+            </div>
+        `).join('');
+        
+        document.querySelectorAll('.btn-buy').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                openModal(id);
+            });
+        });
+    }
+    
+    let selectedTicket = null;
+    function openModal(ticketId) {
+        selectedTicket = tickets.find(t => t.id === ticketId);
+        if(!selectedTicket) return;
+        document.getElementById('selectedTicketInfo').innerText = `Билет: ${selectedTicket.name}, ${selectedTicket.price} ₽`;
+        document.getElementById('modal').classList.add('active');
+    }
+    
+    document.getElementById('confirmBuyBtn').addEventListener('click', () => {
+        const personName = document.getElementById('nameInput').value.trim();
+        const email = document.getElementById('emailInput').value.trim();
+        if(!personName || !email) {
+            alert("Пожалуйста, введите имя и email!");
+            return;
+        }
+        if(selectedTicket) {
+            alert(`✨ ${personName}, билет в АкваВенок куплен!\n🎫 ${selectedTicket.name} — ${selectedTicket.price}₽\nЧек отправлен на ${email}\nПриятного отдыха! 🌊`);
+            document.getElementById('modal').classList.remove('active');
+            document.getElementById('nameInput').value = '';
+            document.getElementById('emailInput').value = '';
+            selectedTicket = null;
+        }
+    });
+    
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+        document.getElementById('modal').classList.remove('active');
+    });
+    
+    document.getElementById('contactsBtn').addEventListener('click', () => {
+        alert("АкваВенок | Адрес: набережная 15\n📞 +7 (960) 830-38-48\n📧 aquavenok@water.ru\nРаботаем ежедневно с 10:00 до 22:00 ☀️");
+    });
+    
+    renderTickets();
+</script>
+</body>
+</html>
